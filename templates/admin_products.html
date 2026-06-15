@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card">
+    <h2>Админ-панель: товары</h2>
+
+    <a href="/admin/products/add" class="btn">
+        Добавить товар
+    </a>
+
+    <br><br>
+
+    {% if products %}
+        <table class="cart-table">
+            <tr>
+                <th>ID</th>
+                <th>Название</th>
+                <th>Описание</th>
+                <th>Цена</th>
+                <th>Категория</th>
+                <th>Изображение</th>
+                <th>Действия</th>
+            </tr>
+
+            {% for product in products %}
+            <tr>
+                <td>{{ product['id'] }}</td>
+                <td>{{ product['name'] }}</td>
+                <td>{{ product['description'] }}</td>
+                <td>{{ product['price'] }} ₽</td>
+                <td>{{ product['category'] }}</td>
+                <td>
+                    <img src="{{ url_for('static', filename='images/products/' + product['image']) }}"
+                        alt="{{ product['name'] }}"
+                        class="admin-product-img">
+                </td>
+                <td>
+                    <a href="/admin/products/edit/{{ product['id'] }}" class="btn">
+                        Редактировать
+                    </a>
+
+                    <form action="/admin/products/delete/{{ product['id'] }}" method="POST" style="display:inline;">
+                        <button type="submit" class="delete-btn"
+                                onclick="return confirm('Удалить товар?')">
+                            Удалить
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>Товаров пока нет.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

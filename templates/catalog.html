@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="catalog-header">
+    <h2>Каталог продуктов</h2>
+    <p>Выберите свежие продукты и добавьте их в корзину</p>
+</div>
+
+<div class="catalog-filters">
+    <a href="/catalog" class="filter-btn {% if not selected_category %}active{% endif %}">Все</a>
+    <a href="/catalog?category=Фрукты" class="filter-btn {% if selected_category == 'Фрукты' %}active{% endif %}">Фрукты</a>
+    <a href="/catalog?category=Овощи" class="filter-btn {% if selected_category == 'Овощи' %}active{% endif %}">Овощи</a>
+    <a href="/catalog?category=Молочные продукты" class="filter-btn {% if selected_category == 'Молочные продукты' %}active{% endif %}">Молочные</a>
+    <a href="/catalog?category=Выпечка" class="filter-btn {% if selected_category == 'Выпечка' %}active{% endif %}">Выпечка</a>
+    <a href="/catalog?category=Мясо" class="filter-btn {% if selected_category == 'Мясо' %}active{% endif %}">Мясо</a>
+    <a href="/catalog?category=Рыба" class="filter-btn {% if selected_category == 'Рыба' %}active{% endif %}">Рыба</a>
+    <a href="/catalog?category=Бакалея" class="filter-btn {% if selected_category == 'Бакалея' %}active{% endif %}">Бакалея</a>
+    <a href="/catalog?category=Напитки" class="filter-btn {% if selected_category == 'Напитки' %}active{% endif %}">Напитки</a>
+    <a href="/catalog?category=Сладости" class="filter-btn {% if selected_category == 'Сладости' %}active{% endif %}">Сладости</a>
+</div>
+
+<div class="products">
+
+    {% for product in products %}
+    <div class="product-card" id="product-{{ product['id'] }}">
+
+        <div class="product-image">
+            <img src="{{ url_for('static', filename='images/products/' + product['image']) }}" alt="{{ product['name'] }}">
+        </div>
+
+        <h3>{{ product['name'] }}</h3>
+
+        <p class="product-description">
+            {{ product['description'] }}
+        </p>
+
+        <p class="product-price">
+            {% if cart_quantities.get(product['id']) %}
+                {{ product['price'] * cart_quantities.get(product['id']) }} ₽
+            {% else %}
+                {{ product['price'] }} ₽
+            {% endif %}
+        </p>
+
+        {% if session.get('user_id') %}
+
+            {% if cart_quantities.get(product['id']) %}
+                <div class="quantity-control catalog-quantity">
+
+                    <form action="/decrease_cart/{{ product['id'] }}" method="POST">
+                        <input type="hidden" name="next_url" value="{{ request.full_path }}">
+                        <button type="submit">-</button>
+                    </form>
+
+                    <span>{{ cart_quantities.get(product['id']) }}</span>
+
+                    <form action="/increase_cart/{{ product['id'] }}" method="POST">
+                        <input type="hidden" name="next_url" value="{{ request.full_path }}">
+                        <button type="submit">+</button>
+                    </form>
+
+                </div>
+            {% else %}
+                <form action="/add_to_cart/{{ product['id'] }}" method="POST">
+                    <input type="hidden" name="next_url" value="{{ request.full_path }}">
+                    <button type="submit" class="add-button">В корзину</button>
+                </form>
+                
+            {% endif %}
+
+        {% else %}
+
+            <a href="/login">
+                <button class="add-button">Войти для заказа</button>
+            </a>
+
+        {% endif %}
+
+    </div>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

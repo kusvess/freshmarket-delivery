@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>FreshMarket Delivery</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>FreshMarket Delivery</h1>
+    <p>Доставка свежих продуктов на дом</p>
+</header>
+
+<nav>
+    {% if session.get('role') == 'admin' %}
+        <a href="/catalog" class="{% if request.path == '/catalog' %}active{% endif %}">Каталог</a>
+        <a href="/admin/orders" class="{% if request.path.startswith('/admin/orders') %}active{% endif %}">Заказы</a>
+        <a href="/admin/products" class="{% if request.path.startswith('/admin/products') %}active{% endif %}">Товары</a>
+        <a href="/admin/statistics" class="{% if request.path == '/admin/statistics' %}active{% endif %}">Статистика</a>
+        <a href="/logout" onclick="return confirm('Вы действительно хотите выйти?')">Выход</a>
+
+    {% elif session.get('user_id') %}
+        <a href="/" class="{% if request.path == '/' %}active{% endif %}">Главная</a>
+        <a href="/catalog" class="{% if request.path == '/catalog' %}active{% endif %}">Каталог</a>
+        <a href="/cart" class="{% if request.path == '/cart' %}active{% endif %}">Корзина</a>
+        <a href="/orders" class="{% if request.path.startswith('/orders') or request.path.startswith('/order') %}active{% endif %}">Мои заказы</a>
+        <a href="/logout" onclick="return confirm('Вы действительно хотите выйти?')">Выход</a>
+
+    {% else %}
+        <a href="/" class="{% if request.path == '/' %}active{% endif %}">Главная</a>
+        <a href="/catalog" class="{% if request.path == '/catalog' %}active{% endif %}">Каталог</a>
+        <a href="/register" class="{% if request.path == '/register' %}active{% endif %}">Регистрация</a>
+        <a href="/login" class="{% if request.path == '/login' %}active{% endif %}">Вход</a>
+    {% endif %}
+</nav>
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<footer>
+    <p>© 2026 FreshMarket Delivery</p>
+    <p>Учебное веб-приложение для системы доставки продуктов ООО «Арт-Маркет»</p>
+</footer>
+
+</body>
+</html>

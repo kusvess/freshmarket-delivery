@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="form-card">
+    <h2>Данные доставки</h2>
+
+    {% if success %}
+        <h3>Заказ успешно оформлен!</h3>
+        <a href="/orders">
+            <button>Перейти к моим заказам</button>
+        </a>
+    {% else %}
+        <form method="POST">
+            <label>Адрес доставки</label>
+            <input type="text" name="address" required>
+
+            <label>Телефон</label>
+            <input type="text" name="phone" value="{{ user['phone'] }}" readonly>
+
+            <button type="submit">Оформить заказ</button>
+        </form>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="home-hero">
+    <div class="home-hero-text">
+        <h2>Добро пожаловать!</h2>
+
+        <p>
+            <strong>FreshMarket Delivery</strong> — сервис для онлайн-заказа
+            продуктов с доставкой на дом.
+        </p>
+
+        <p>
+            Выберите товары в каталоге, добавьте их в корзину и оформите заказ.
+        </p>
+
+        <a href="/catalog" class="btn">Перейти в каталог</a>
+    </div>
+
+    <img src="{{ url_for('static', filename='images/hero-products.png') }}"
+         alt="Свежие продукты"
+         class="home-hero-img">
+</section>
+
+<section class="discount-banner">
+    <div class="discount-text">
+        <h2>Скидка на<br>первый заказ 20%</h2>
+        <p>Сделайте первый заказ у нас на сайте и получите скидку в 20% на первый заказ!</p>
+    </div>
+
+    <img src="{{ url_for('static', filename='images/courier.png') }}"
+         alt="Курьер с продуктами"
+         class="discount-img">
+</section>
+
+{% endblock %}

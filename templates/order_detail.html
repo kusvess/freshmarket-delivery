@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card">
+    <h2>Заказ №{{ order['id'] }}</h2>
+
+    <p><strong>Адрес:</strong> {{ order['address'] }}</p>
+    <p><strong>Телефон:</strong> {{ order['phone'] }}</p>
+    <p>
+        <strong>Статус:</strong>
+
+         {% if order['status'] == 'Новый' %}
+            <span class="status status-new">Новый</span>
+
+        {% elif order['status'] == 'В обработке' %}
+            <span class="status status-processing">В обработке</span>
+
+        {% elif order['status'] == 'Доставляется' %}
+            <span class="status status-delivery">Доставляется</span>
+
+        {% elif order['status'] == 'Выполнен' %}
+            <span class="status status-completed">Выполнен</span>
+
+        {% elif order['status'] == 'Отменён' %}
+            <span class="status status-cancelled">Отменён</span>
+
+        {% else %}
+            {{ order['status'] }}
+        {% endif %}
+    </p>
+    <p><strong>Дата:</strong> {{ order['created_at'] }}</p>
+
+    <h3>Состав заказа</h3>
+
+    <table class="cart-table">
+        <tr>
+            <th>Товар</th>
+            <th>Цена</th>
+            <th>Количество</th>
+            <th>Сумма</th>
+        </tr>
+
+        {% for item in items %}
+        <tr>
+            <td>{{ item['name'] }}</td>
+            <td>{{ item['price'] }} ₽</td>
+            <td>{{ item['quantity'] }}</td>
+            <td>{{ item['price'] * item['quantity'] }} ₽</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h3>Итого: {{ order['total_price'] }} ₽</h3>
+
+    {% if session.get('role') == 'admin' %}
+        <a href="{{ url_for('admin_orders') }}" class="btn">
+            Назад в админ-панель
+        </a>
+    {% else %}
+        <a href="{{ url_for('orders') }}" class="btn">
+            Назад к заказам
+        </a>
+    {% endif %}
+</div>
+
+{% endblock %}

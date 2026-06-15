@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="form-card">
+    {% if product %}
+        <h2>Редактировать товар</h2>
+    {% else %}
+        <h2>Добавить товар</h2>
+    {% endif %}
+
+    <form method="POST">
+        <label>Название</label>
+        <input type="text" name="name" required
+                value="{{ product['name'] if product else '' }}">
+
+        <label>Описание</label>
+        <input type="text" name="description" required
+                value="{{ product['description'] if product else '' }}">
+
+        <label>Цена</label>
+        <input type="number" step="0.01" name="price" required
+                value="{{ product['price'] if product else '' }}">
+
+        <label>Категория</label>
+        <select name="category" required>
+            {% set current_category = product['category'] if product else '' %}
+
+            <option value="Фрукты" {% if current_category == 'Фрукты' %}selected{% endif %}>Фрукты</option>
+            <option value="Овощи" {% if current_category == 'Овощи' %}selected{% endif %}>Овощи</option>
+            <option value="Молочные продукты" {% if current_category == 'Молочные продукты' %}selected{% endif %}>Молочные продукты</option>
+            <option value="Выпечка" {% if current_category == 'Выпечка' %}selected{% endif %}>Выпечка</option>
+            <option value="Мясо" {% if current_category == 'Мясо' %}selected{% endif %}>Мясо</option>
+            <option value="Рыба" {% if current_category == 'Рыба' %}selected{% endif %}>Рыба</option>
+            <option value="Бакалея" {% if current_category == 'Бакалея' %}selected{% endif %}>Бакалея</option>
+            <option value="Напитки" {% if current_category == 'Напитки' %}selected{% endif %}>Напитки</option>
+            <option value="Сладости" {% if current_category == 'Сладости' %}selected{% endif %}>Сладости</option>
+        </select>
+
+        <label>Файл изображения</label>
+        <input type="text" name="image" required
+                placeholder="apple.jpg"
+                value="{{ product['image'] if product else '' }}">
+
+        <button type="submit">
+            Сохранить
+        </button>
+    </form>
+
+    <br>
+
+    <a href="/admin/products" class="btn">Назад к товарам</a>
+</div>
+
+{% endblock %}

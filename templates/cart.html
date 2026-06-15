@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card">
+    <h2>Мои товары</h2>
+
+    {% if cart_items %}
+    <table class="cart-table">
+        <tr>
+            <th>Товар</th>
+            <th>Сумма</th>
+            <th>Количество</th>
+            <th>Удалить</th>
+        </tr>
+
+        {% for item in cart_items %}
+        <tr>
+            <td>{{ item['name'] }}</td>
+            <td>{{ item['price'] * item['quantity'] }} ₽</td>
+            <td>
+                <div class="quantity-control">
+                    <form action="/decrease_cart/{{ item['product_id'] }}" method="POST">
+                        <button type="submit">−</button>
+                    </form>
+
+                    <span>{{ item['quantity'] }}</span>
+
+                    <form action="/increase_cart/{{ item['product_id'] }}" method="POST">
+                        <button type="submit">+</button>
+                    </form>
+                </div>
+            </td>
+            <td>
+                <form action="/remove_from_cart/{{ item['product_id'] }}" method="POST">
+                    <button type="submit" class="delete-button">Удалить</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h3>Итого: {{ total }} ₽</h3>
+
+    <a href="/checkout">
+        <button>Оформить заказ</button>
+    </a>
+
+    {% else %}
+    <p>Корзина пуста.</p>
+    {% endif %}
+</div>
+{% endblock %}

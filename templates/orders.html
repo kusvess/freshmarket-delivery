@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card">
+    <h2>Мои заказы</h2>
+
+    {% if orders %}
+    <table class="cart-table">
+        <tr>
+            <th>ID</th>
+            <th>Адрес</th>
+            <th>Телефон</th>
+            <th>Сумма</th>
+            <th>Статус</th>
+            <th>Дата</th>
+            <th>Подробнее</th>
+        </tr>
+
+        {% for order in orders %}
+        <tr>
+            <td>{{ order['id'] }}</td>
+            <td>{{ order['address'] }}</td>
+            <td>{{ order['phone'] }}</td>
+            <td>{{ order['total_price'] }} ₽</td>
+            <td>
+                {% if order['status'] == 'Новый' %}
+                    <span class="status status-new">Новый</span>
+
+                {% elif order['status'] == 'В обработке' %}
+                    <span class="status status-processing">В обработке</span>
+
+                {% elif order['status'] == 'Доставляется' %}
+                    <span class="status status-delivery">Доставляется</span>
+
+                {% elif order['status'] == 'Выполнен' %}
+                    <span class="status status-completed">Выполнен</span>
+
+                {% elif order['status'] == 'Отменён' %}
+                    <span class="status status-cancelled">Отменён</span>
+
+                {% else %}
+                    {{ order['status'] }}
+                {% endif %}
+            </td>
+            <td>{{ order['created_at'] }}</td>
+
+            <td>
+                <a href="/order/{{ order['id'] }}">
+                    <button>Подробнее</button>
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>Заказов пока нет.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

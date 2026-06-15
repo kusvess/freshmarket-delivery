@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card">
+    <h2>Админ-панель: заказы</h2>
+
+    {% if orders %}
+        <table class="cart-table">
+            <tr>
+                <th>ID</th>
+                <th>Клиент</th>
+                <th>Адрес</th>
+                <th>Телефон</th>
+                <th>Сумма</th>
+                <th>Статус</th>
+                <th>Дата</th>
+                <th>Подробнее</th>
+            </tr>
+
+            {% for order in orders %}
+            <tr>
+                <td>{{ order['id'] }}</td>
+                <td>{{ order['full_name'] }}</td>
+                <td>{{ order['address'] }}</td>
+                <td>{{ order['phone'] }}</td>
+                <td>{{ order['total_price'] }} ₽</td>
+                <td>
+                    <form action="/admin/order/{{ order['id'] }}/status" method="POST">
+
+                        <select name="status" class="status-select" onchange="this.form.submit()">
+
+                            <option value="Новый"
+                                {% if order['status'] == 'Новый' %}selected{% endif %}>
+                                Новый
+                            </option>
+
+                            <option value="В обработке"
+                                {% if order['status'] == 'В обработке' %}selected{% endif %}>
+                                В обработке
+                            </option>
+
+                            <option value="Доставляется"
+                                {% if order['status'] == 'Доставляется' %}selected{% endif %}>
+                                Доставляется
+                            </option>
+
+                            <option value="Выполнен"
+                                {% if order['status'] == 'Выполнен' %}selected{% endif %}>
+                                Выполнен
+                            </option>
+
+                            <option value="Отменён"
+                                {% if order['status'] == 'Отменён' %}selected{% endif %}>
+                                Отменён
+                            </option>
+
+                        </select>
+
+                    </form>
+                </td>
+                <td>{{ order['created_at'] }}</td>
+                <td>
+                    <a href="/order/{{ order['id'] }}">
+                        <button>Подробнее</button>
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>Заказов пока нет.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

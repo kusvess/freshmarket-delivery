@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="form-card">
+    <h2>Создание аккаунта</h2>
+
+    {% if error %}
+        <p class="error-message">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+        <label>ФИО</label>
+        <input type="text" name="full_name" required>
+
+        <label>Телефон</label>
+        <input
+            type="tel"
+            name="phone"
+            placeholder="+7 999 999-99-99"
+            maxlength="18"
+            required
+        >
+
+        <label>Email</label>
+        <input type="email" name="email" required>
+
+        <label>Пароль</label>
+        <input type="password" name="password" required>
+
+        <button type="submit">Зарегистрироваться</button>
+    </form>
+</div>
+
+<script>
+const fullNameInput = document.querySelector('input[name="full_name"]');
+
+fullNameInput.addEventListener('input', function () {
+    this.value = this.value.replace(/[^А-Яа-яЁёA-Za-z\s-]/g, '');
+});
+</script>
+
+<script>
+const phoneInput = document.querySelector('input[name="phone"]');
+
+phoneInput.addEventListener('input', function () {
+    let digits = phoneInput.value.replace(/\D/g, '');
+
+    if (digits.startsWith('8')) {
+        digits = '7' + digits.slice(1);
+    }
+
+    if (!digits.startsWith('7')) {
+        digits = '7' + digits;
+    }
+
+    digits = digits.slice(0, 11);
+
+    let result = '+7';
+
+    if (digits.length > 1) result += ' ' + digits.slice(1, 4);
+    if (digits.length >= 5) result += ' ' + digits.slice(4, 7);
+    if (digits.length >= 8) result += '-' + digits.slice(7, 9);
+    if (digits.length >= 10) result += '-' + digits.slice(9, 11);
+
+    phoneInput.value = result;
+});
+</script>
+
+{% endblock %}

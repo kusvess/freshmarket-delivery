@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card">
+    <h2>Админ-панель: статистика</h2>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>{{ total_orders }}</h3>
+            <p>Всего заказов</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>{{ new_orders }}</h3>
+            <p>Новых</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>{{ processing_orders }}</h3>
+            <p>В обработке</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>{{ delivery_orders }}</h3>
+            <p>Доставляется</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>{{ completed_orders }}</h3>
+            <p>Выполнено</p>
+        </div>
+
+        <div class="stat-card cancelled">
+            <h3>{{ cancelled_orders }}</h3>
+            <p>Отменено</p>
+        </div>
+
+        <div class="stat-card revenue-card">
+            <h3>{{ revenue }} ₽</h3>
+            <p>Выручка</p>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
